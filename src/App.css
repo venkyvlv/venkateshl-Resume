@@ -583,3 +583,38 @@ section.relative {
     animation: none;
   }
 }
+/* Ultra-smooth luxury auto scroll */
+.scroll-track {
+  overflow-x: hidden;
+  overflow-y: visible;
+  will-change: transform;
+}
+
+.scroll-inner {
+  width: max-content;
+  display: flex;
+  transform: translateZ(0);
+  animation: scroll-luxury 70s linear infinite;
+}
+
+@keyframes scroll-luxury {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+/* Your existing animation (unchanged) */
+@keyframes floaty {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-10px);
+  }
+}
+.floaty {
+  animation: floaty 3s ease-in-out infinite alternate;
+}

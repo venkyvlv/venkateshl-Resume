@@ -1,5 +1,4 @@
 import React, { useState } from "react";
-import gitImage from "../assets/giphy-downsized-large.gif";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -53,173 +52,204 @@ const GetInTouch = () => {
   };
 
   return (
-    <section
-      className="relative py-20 px-6 bg-cover bg-center overflow-hidden"
-      style={{ backgroundImage: `url(${gitImage})` }}
-    >
-      {/* 🕶️ Dark overlay */}
-      <div className="absolute inset-0 bg-black/50 backdrop-blur-3xl"></div>
+    <section className="relative min-h-screen overflow-hidden bg-[#07111f] px-6 py-24 sm:px-8 lg:px-12">
+      <div className="absolute left-[-10%] top-[-12%] h-[420px] w-[420px] rounded-full bg-[#2f6fed]/20 blur-[110px]" />
+      <div className="absolute bottom-[-10%] right-[-8%] h-[380px] w-[380px] rounded-full bg-[#18b78a]/15 blur-[110px]" />
+      <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.025)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.025)_1px,transparent_1px)] bg-[size:48px_48px]" />
 
-      {/* 🌈 Floating glow accents */}
-      <div className="absolute top-[10%] left-[5%] w-[25vw] h-[25vw] bg-[#ffb80040] rounded-full blur-3xl animate-glow-slow"></div>
-      <div className="absolute bottom-[10%] right-[10%] w-[30vw] h-[30vw] bg-[#63a24140] rounded-full blur-3xl animate-glow-slow"></div>
+      <div className="relative z-10 mx-auto max-w-7xl">
+        <div className="mb-14 max-w-3xl">
+          <p className="mb-4 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.35em] text-[#50d7ae]">
+            <span className="h-px w-10 bg-[#50d7ae]" />
+            Contact
+          </p>
+          <h2 className="text-4xl font-extrabold leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-6xl">
+            Let’s build something
+            <span className="block text-slate-400">worth remembering.</span>
+          </h2>
+          <p className="mt-6 max-w-xl text-sm leading-7 text-slate-400 md:text-base">
+            Have a role, project, or idea? Share the details below and let’s
+            start a focused conversation.
+          </p>
+        </div>
 
-      {/* ✨ Content */}
-      <div className="relative z-10 max-w-3xl mx-auto">
-        <h2 className="text-4xl md:text-5xl font-extrabold text-center mb-3 tracking-tight text-white drop-shadow-lg">
-          Contact us
-        </h2>
-        <p className="text-gray-300 text-center mb-10">
-          I’d love to collaborate! Drop your details below ✨
-        </p>
-
-        {/* 🪟 Glassy Form */}
-        <form
-          onSubmit={handleSubmit(onSubmit)}
-          className="bg-white/10 backdrop-blur-2xl border border-white/20 rounded-2xl shadow-[0_8px_50px_rgba(0,0,0,0.4)] 
-                     p-8 transition-all duration-700 hover:bg-white/15 hover:shadow-[0_12px_80px_rgba(0,0,0,0.5)]"
-        >
-          {success === true && (
-            <p className="text-green-400 text-center mb-4 font-semibold animate-fade-in">
-              ✅ Message sent successfully!
+        <div className="grid gap-6 lg:grid-cols-[0.38fr_0.62fr]">
+          <aside className="rounded-2xl border border-white/10 bg-white/[0.045] p-7 backdrop-blur-sm sm:p-8">
+            <p className="text-xs font-bold uppercase tracking-[0.25em] text-[#50d7ae]">
+              Direct contact
             </p>
-          )}
-          {success === false && (
-            <p className="text-red-400 text-center mb-4 font-semibold animate-fade-in">
-              ❌ Failed to send message. Please try again.
-            </p>
-          )}
 
-          {/* Inputs grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-            {/* Name */}
-            <div>
-              <label className="block text-gray-200 font-semibold mb-2">
-                Name
-              </label>
-              <input
-                {...register("name")}
-                type="text"
-                className={`w-full px-4 py-3 rounded-md bg-white/5 text-gray-100 border ${
-                  errors.name
-                    ? "border-red-400 focus:ring-red-500"
-                    : "border-white/20 focus:border-[#ffb800]"
-                } focus:ring-2 focus:ring-[#ffb800]/30 outline-none transition-all duration-300`}
-                placeholder="Enter name"
-              />
-              {errors.name && (
-                <p className="text-red-400 text-sm mt-1">
-                  {errors.name.message}
+            <div className="mt-8 space-y-7">
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-widest text-slate-500">
+                  Email
                 </p>
-              )}
-            </div>
-
-            {/* Email */}
-            <div>
-              <label className="block text-gray-200 font-semibold mb-2">
-                Email
-              </label>
-              <input
-                {...register("email")}
-                type="email"
-                className={`w-full px-4 py-3 rounded-md bg-white/5 text-gray-100 border ${
-                  errors.email
-                    ? "border-red-400 focus:ring-red-500"
-                    : "border-white/20 focus:border-[#ffb800]"
-                } focus:ring-2 focus:ring-[#ffb800]/30 outline-none transition-all duration-300`}
-                placeholder="Enter Email Address"
-              />
-              {errors.email && (
-                <p className="text-red-400 text-sm mt-1">
-                  {errors.email.message}
+                <a
+                  href="mailto:vlvenky02@gmail.com"
+                  className="mt-2 block break-all text-base font-bold text-white transition hover:text-[#71dfbd]"
+                >
+                  vlvenky02@gmail.com
+                </a>
+              </div>
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-widest text-slate-500">
+                  Location
                 </p>
-              )}
-            </div>
-
-            {/* 📱 Phone */}
-            <div>
-              <label className="block text-gray-200 font-semibold mb-2">
-                Phone
-              </label>
-              <input
-                {...register("phone")}
-                type="text"
-                className={`w-full px-4 py-3 rounded-md bg-white/5 text-gray-100 border ${
-                  errors.phone
-                    ? "border-red-400 focus:ring-red-500"
-                    : "border-white/20 focus:border-[#ffb800]"
-                } focus:ring-2 focus:ring-[#ffb800]/30 outline-none transition-all duration-300`}
-                placeholder="Enter Phone Number"
-              />
-              {errors.phone && (
-                <p className="text-red-400 text-sm mt-1">
-                  {errors.phone.message}
+                <p className="mt-2 text-base font-bold text-white">
+                  Bangalore, India
                 </p>
-              )}
-            </div>
-
-            {/* Subject */}
-            <div>
-              <label className="block text-gray-200 font-semibold mb-2">
-                Subject
-              </label>
-              <input
-                {...register("subject")}
-                type="text"
-                className={`w-full px-4 py-3 rounded-md bg-white/5 text-gray-100 border ${
-                  errors.subject
-                    ? "border-red-400 focus:ring-red-500"
-                    : "border-white/20 focus:border-[#ffb800]"
-                } focus:ring-2 focus:ring-[#ffb800]/30 outline-none transition-all duration-300`}
-                placeholder="Enter Subject"
-              />
-              {errors.subject && (
-                <p className="text-red-400 text-sm mt-1">
-                  {errors.subject.message}
+              </div>
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-widest text-slate-500">
+                  Availability
                 </p>
-              )}
+                <p className="mt-3 inline-flex items-center gap-2 rounded-full border border-[#50d7ae]/20 bg-[#50d7ae]/10 px-3 py-2 text-xs font-bold text-[#71dfbd]">
+                  <span className="h-2 w-2 rounded-full bg-[#50d7ae] shadow-[0_0_12px_rgba(80,215,174,0.9)]" />
+                  Open to opportunities
+                </p>
+              </div>
             </div>
-          </div>
+          </aside>
 
-          {/* Message */}
-          <div className="mb-6">
-            <label className="block text-gray-200 font-semibold mb-2">
-              Message
-            </label>
-            <textarea
-              {...register("message")}
-              rows="5"
-              className={`w-full px-4 py-3 rounded-md bg-white/5 text-gray-100 border ${
-                errors.message
-                  ? "border-red-400 focus:ring-red-500"
-                  : "border-white/20 focus:border-[#ffb800]"
-              } focus:ring-2 focus:ring-[#ffb800]/30 outline-none transition-all duration-300 resize-none`}
-              placeholder="Enter Details of your Project"
-            ></textarea>
-            {errors.message && (
-              <p className="text-red-400 text-sm mt-1">
-                {errors.message.message}
+          <form
+            onSubmit={handleSubmit(onSubmit)}
+            className="rounded-2xl border border-white/10 bg-white/[0.045] p-7 backdrop-blur-sm sm:p-8"
+          >
+            {success === true && (
+              <p className="mb-6 rounded-xl border border-[#50d7ae]/20 bg-[#50d7ae]/10 px-4 py-3 text-sm font-semibold text-[#71dfbd]">
+                Message sent successfully. Thank you for reaching out.
               </p>
             )}
-          </div>
-
-          {/* Submit Button */}
-          <div className="text-center">
-            {loading ? (
-              <div className="loader mx-auto"></div>
-            ) : (
-              <button
-                type="submit"
-                className="relative bg-gradient-to-r from-[#63a241] via-[#ffb800] to-[#ff7a66] text-white 
-                          font-semibold py-3 px-8 rounded-full overflow-hidden
-                          transition-all duration-700 ease-[cubic-bezier(0.25,1,0.3,1)]
-                          hover:scale-105 hover:shadow-[0_0_40px_#ffb80080]"
-              >
-                <span className="relative z-10">Send Message</span>
-              </button>
+            {success === false && (
+              <p className="mb-6 rounded-xl border border-red-400/20 bg-red-400/10 px-4 py-3 text-sm font-semibold text-red-300">
+                The message could not be sent. Please try again.
+              </p>
             )}
-          </div>
-        </form>
+
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+              <div>
+                <label className="mb-2 block text-xs font-bold uppercase tracking-widest text-slate-400">
+                  Name
+                </label>
+                <input
+                  {...register("name")}
+                  type="text"
+                  className={`w-full rounded-xl border bg-white/[0.055] px-4 py-3.5 text-sm text-white outline-none placeholder:text-slate-600 transition focus:ring-2 ${
+                    errors.name
+                      ? "border-red-400/60 focus:ring-red-400/10"
+                      : "border-white/10 focus:border-[#50d7ae]/50 focus:ring-[#50d7ae]/10"
+                  }`}
+                  placeholder="Your name"
+                />
+                {errors.name && (
+                  <p className="mt-2 text-xs text-red-300">
+                    {errors.name.message}
+                  </p>
+                )}
+              </div>
+
+              <div>
+                <label className="mb-2 block text-xs font-bold uppercase tracking-widest text-slate-400">
+                  Email
+                </label>
+                <input
+                  {...register("email")}
+                  type="email"
+                  className={`w-full rounded-xl border bg-white/[0.055] px-4 py-3.5 text-sm text-white outline-none placeholder:text-slate-600 transition focus:ring-2 ${
+                    errors.email
+                      ? "border-red-400/60 focus:ring-red-400/10"
+                      : "border-white/10 focus:border-[#50d7ae]/50 focus:ring-[#50d7ae]/10"
+                  }`}
+                  placeholder="name@company.com"
+                />
+                {errors.email && (
+                  <p className="mt-2 text-xs text-red-300">
+                    {errors.email.message}
+                  </p>
+                )}
+              </div>
+
+              <div>
+                <label className="mb-2 block text-xs font-bold uppercase tracking-widest text-slate-400">
+                  Phone
+                </label>
+                <input
+                  {...register("phone")}
+                  type="tel"
+                  className={`w-full rounded-xl border bg-white/[0.055] px-4 py-3.5 text-sm text-white outline-none placeholder:text-slate-600 transition focus:ring-2 ${
+                    errors.phone
+                      ? "border-red-400/60 focus:ring-red-400/10"
+                      : "border-white/10 focus:border-[#50d7ae]/50 focus:ring-[#50d7ae]/10"
+                  }`}
+                  placeholder="10-digit number"
+                />
+                {errors.phone && (
+                  <p className="mt-2 text-xs text-red-300">
+                    {errors.phone.message}
+                  </p>
+                )}
+              </div>
+
+              <div>
+                <label className="mb-2 block text-xs font-bold uppercase tracking-widest text-slate-400">
+                  Subject
+                </label>
+                <input
+                  {...register("subject")}
+                  type="text"
+                  className={`w-full rounded-xl border bg-white/[0.055] px-4 py-3.5 text-sm text-white outline-none placeholder:text-slate-600 transition focus:ring-2 ${
+                    errors.subject
+                      ? "border-red-400/60 focus:ring-red-400/10"
+                      : "border-white/10 focus:border-[#50d7ae]/50 focus:ring-[#50d7ae]/10"
+                  }`}
+                  placeholder="Project or opportunity"
+                />
+                {errors.subject && (
+                  <p className="mt-2 text-xs text-red-300">
+                    {errors.subject.message}
+                  </p>
+                )}
+              </div>
+            </div>
+
+            <div className="mt-6">
+              <label className="mb-2 block text-xs font-bold uppercase tracking-widest text-slate-400">
+                Message
+              </label>
+              <textarea
+                {...register("message")}
+                rows="5"
+                className={`w-full resize-none rounded-xl border bg-white/[0.055] px-4 py-3.5 text-sm text-white outline-none placeholder:text-slate-600 transition focus:ring-2 ${
+                  errors.message
+                    ? "border-red-400/60 focus:ring-red-400/10"
+                    : "border-white/10 focus:border-[#50d7ae]/50 focus:ring-[#50d7ae]/10"
+                }`}
+                placeholder="Tell me about the role, product, timeline, or idea..."
+              />
+              {errors.message && (
+                <p className="mt-2 text-xs text-red-300">
+                  {errors.message.message}
+                </p>
+              )}
+            </div>
+
+            <div className="mt-7 flex items-center justify-between gap-4">
+              <p className="hidden text-xs text-slate-500 sm:block">
+                Usually responds within 24 hours
+              </p>
+              {loading ? (
+                <div className="loader h-10 w-10" />
+              ) : (
+                <button
+                  type="submit"
+                  className="inline-flex items-center justify-center gap-3 rounded-full bg-[#50d7ae] px-7 py-3.5 text-sm font-bold text-[#07111f] shadow-[0_12px_35px_rgba(80,215,174,0.18)] transition hover:-translate-y-1 hover:bg-[#71dfbd]"
+                >
+                  Send Message <span aria-hidden="true">↗</span>
+                </button>
+              )}
+            </div>
+          </form>
+        </div>
       </div>
     </section>
   );

@@ -1,147 +1,80 @@
 import React, { useEffect, useState } from "react";
-import {
-  FaHtml5,
-  FaCss3Alt,
-  FaJs,
-  FaBootstrap,
-  FaReact,
-  FaGitAlt,
-} from "react-icons/fa";
-import { SiNextdotjs, SiTailwindcss } from "react-icons/si";
-
-const skills = [
-  { name: "HTML5", color: "#f06529", icon: <FaHtml5 /> },
-  { name: "CSS/CSS3", color: "#2965f1", icon: <FaCss3Alt /> },
-  { name: "JavaScript", color: "#d2c04a", icon: <FaJs /> },
-  { name: "Bootstrap", color: "#7952b3", icon: <FaBootstrap /> },
-  { name: "React.js", color: "#61dafb", icon: <FaReact /> },
-  { name: "Next.js", color: "#000000", icon: <SiNextdotjs /> },
-  { name: "Git", color: "#f34f29", icon: <FaGitAlt /> },
-  { name: "UI Libraries", color: "#38b2ac", icon: <SiTailwindcss /> },
-];
-
-const lightenColor = (color, percent) => {
-  let R = parseInt(color.slice(1, 3), 16);
-  let G = parseInt(color.slice(3, 5), 16);
-  let B = parseInt(color.slice(5, 7), 16);
-
-  R = Math.round(R + (255 - R) * percent);
-  G = Math.round(G + (255 - G) * percent);
-  B = Math.round(B + (255 - B) * percent);
-
-  return `#${R.toString(16).padStart(2, "0")}${G.toString(16).padStart(
-    2,
-    "0"
-  )}${B.toString(16).padStart(2, "0")}`;
-};
 
 const Loader = ({ onComplete }) => {
-  const [currentSkill, setCurrentSkill] = useState(0);
-  const [animationState, setAnimationState] = useState("loading");
+  const [progress, setProgress] = useState(0);
+  const [completed, setCompleted] = useState(false);
 
   useEffect(() => {
-    const interval = setInterval(() => {
-      if (currentSkill < skills.length - 1) {
-        setCurrentSkill((prev) => prev + 1);
-      } else {
-        clearInterval(interval);
-        setAnimationState("completed");
-        setTimeout(() => onComplete(), 1000);
-      }
-    }, 900);
-    return () => clearInterval(interval);
-  }, [currentSkill, onComplete]);
+    const timer = window.setInterval(() => {
+      setProgress((current) => {
+        const next = Math.min(current + 4, 100);
+        if (next >= 100) {
+          window.clearInterval(timer);
+          window.setTimeout(() => setCompleted(true), 120);
+          window.setTimeout(() => onComplete(), 520);
+        }
+        return next;
+      });
+    }, 28);
 
-  const progressPercentage = ((currentSkill + 1) / skills.length) * 100;
-  const currentSkillColor = skills[currentSkill].color;
-  const backgroundColor = lightenColor(currentSkillColor, 0.7);
+    return () => window.clearInterval(timer);
+  }, [onComplete]);
 
   return (
     <div
-      className={`fixed inset-0 flex items-center justify-center transition-all duration-1000 z-[9999] ${
-        animationState === "completed" ? "animate-fadeOutLoader" : ""
+      className={`fixed inset-0 z-[9999] overflow-hidden bg-[#07111f] transition-all duration-500 ${
+        completed ? "scale-[1.03] opacity-0" : "scale-100 opacity-100"
       }`}
-      style={{
-        background: `radial-gradient(circle at center, ${backgroundColor}70, #0f172a 90%)`,
-      }}
     >
-      {/* Ambient glow circles */}
-      <div className="absolute w-[45vw] h-[45vw] bg-white/10 rounded-full blur-3xl animate-pulse-slowLoader left-[-10vw] top-[-5vw]"></div>
-      <div className="absolute w-[30vw] h-[30vw] bg-white/10 rounded-full blur-3xl animate-pulse-slowLoader right-[-5vw] bottom-[-5vw]"></div>
+      <div className="absolute left-[-12%] top-[-15%] h-[420px] w-[420px] rounded-full bg-[#3b82f6]/15 blur-[110px]" />
+      <div className="absolute bottom-[-12%] right-[-8%] h-[380px] w-[380px] rounded-full bg-[#f4c430]/12 blur-[110px]" />
+      <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.025)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.025)_1px,transparent_1px)] bg-[size:48px_48px]" />
 
-      {/* Glassy loader ring */}
-      <div className="relative z-10 w-[230px] h-[230px] rounded-full flex items-center justify-center backdrop-blur-3xl bg-white/10 border border-white/30 shadow-[0_0_40px_rgba(255,255,255,0.25)]">
-        {/* Spinning gradient ring */}
-        <div
-          className="absolute inset-0 rounded-full"
-          style={{
-            background: `conic-gradient(${currentSkillColor}, transparent 70%)`,
-            animation: "spinLoader 6s linear infinite",
-            maskImage:
-              "radial-gradient(circle at center, transparent 58%, black 59%)",
-            WebkitMaskImage:
-              "radial-gradient(circle at center, transparent 58%, black 59%)",
-          }}
-        ></div>
+      <div className="relative flex h-full items-center justify-center">
+        <div className="flex flex-col items-center">
+          <div className="relative flex h-36 w-36 items-center justify-center sm:h-40 sm:w-40">
+            <div className="absolute inset-0 rounded-full border border-white/[0.08]" />
+            <div
+              className="absolute inset-0 rounded-full"
+              style={{
+                background: `conic-gradient(#f4c430 ${progress * 3.6}deg, rgba(255,255,255,0.06) 0deg)`,
+                mask: "radial-gradient(farthest-side, transparent calc(100% - 4px), #000 0)",
+                WebkitMask:
+                  "radial-gradient(farthest-side, transparent calc(100% - 4px), #000 0)",
+              }}
+            />
+            <div className="absolute inset-[12px] rounded-full border border-[#3b82f6]/25 bg-white/[0.035] backdrop-blur-md" />
 
-        {/* Progress circle */}
-        <svg
-          className="relative z-20"
-          width="180"
-          height="180"
-          viewBox="0 0 100 100"
-        >
-          <circle
-            cx="50"
-            cy="50"
-            r="45"
-            stroke="rgba(255,255,255,0.15)"
-            strokeWidth="3"
-            fill="none"
-          />
-          <circle
-            cx="50"
-            cy="50"
-            r="45"
-            stroke={currentSkillColor}
-            strokeWidth="3"
-            fill="none"
-            strokeDasharray="283"
-            strokeDashoffset={283 - (283 * progressPercentage) / 100}
-            strokeLinecap="round"
-            style={{
-              transition: "stroke-dashoffset 0.5s ease, stroke 0.5s ease",
-              filter: `drop-shadow(0 0 10px ${currentSkillColor})`,
-            }}
-          />
-        </svg>
+            <div className="relative text-center">
+              <p className="text-5xl font-black leading-none tracking-[-0.12em] text-white sm:text-6xl">
+                VL
+              </p>
+              <p className="mt-2 text-[9px] font-bold uppercase tracking-[0.28em] text-[#f4c430]">
+                Portfolio
+              </p>
+            </div>
 
-        {/* Skill Icon & Text */}
-        <div className="absolute inset-0 flex flex-col items-center justify-center text-center z-30">
-          <div
-            className="text-5xl mb-2 transition-all duration-500 ease-out"
-            style={{
-              color: currentSkillColor,
-              animation: "fadeInLoader 0.7s ease",
-            }}
-          >
-            {skills[currentSkill].icon}
+            <span className="absolute -right-1 top-5 h-3 w-3 rounded-full bg-[#60a5fa] shadow-[0_0_18px_rgba(96,165,250,0.9)]" />
           </div>
 
-          {/* 🔥 Skill text in respective color */}
-          <div
-            className="text-lg font-semibold tracking-wide animate-fadeInLoader"
-            style={{
-              color: currentSkillColor,
-              textShadow: `0 0 12px ${currentSkillColor}90, 0 0 20px ${currentSkillColor}40`,
-            }}
-          >
-            {skills[currentSkill].name}
+          <div className="mt-8 w-[220px] sm:w-[260px]">
+            <div className="mb-3 flex items-center justify-between text-[10px] font-bold uppercase tracking-[0.22em]">
+              <span className="text-slate-500">Loading experience</span>
+              <span className="text-[#f4c430]">{progress}%</span>
+            </div>
+            <div className="h-1 overflow-hidden rounded-full bg-white/[0.08]">
+              <div
+                className="h-full rounded-full bg-gradient-to-r from-[#3b82f6] to-[#f4c430] transition-[width] duration-100"
+                style={{ width: `${progress}%` }}
+              />
+            </div>
           </div>
         </div>
       </div>
 
-      <div className="absolute bottom-0 w-full h-24 bg-gradient-to-t from-white/10 to-transparent blur-2xl"></div>
+      <p className="absolute bottom-8 left-1/2 -translate-x-1/2 whitespace-nowrap text-[9px] font-bold uppercase tracking-[0.32em] text-slate-600">
+        React.js · UI/UX · Front-End
+      </p>
     </div>
   );
 };

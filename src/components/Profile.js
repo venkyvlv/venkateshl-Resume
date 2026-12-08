@@ -5,6 +5,7 @@ import About from "./About";
 import Services from "./Services";
 import GetInTouch from "./GetinTouch";
 import RolesResponiblities from "./RolesResponiblities";
+import PortfolioChat from "./PortfolioChat";
 import Loader from "./Loader";
 import music from "../assets/lightmusic2.mpeg";
 import { FaPlay, FaPause } from "react-icons/fa";
@@ -35,16 +36,6 @@ const Profile = () => {
     const audio = audioRef.current;
     audio.muted = false;
     audio.volume = 0.3;
-
-    const handlePlay = () =>
-      audio
-        .play()
-        .then(() => setIsPlaying(true))
-        .catch((error) => {
-          console.error("Audio play error:", error);
-        });
-
-    handlePlay();
 
     return () => {
       audio.pause();
@@ -97,12 +88,6 @@ const Profile = () => {
     };
   }, []);
 
-  useEffect(() => {
-    if (!loading) {
-      playAudio();
-    }
-  }, [loading]);
-
   const handleScrollToSection = (sectionRef) => {
     sectionRef.current.scrollIntoView({ behavior: "smooth" });
   };
@@ -154,6 +139,8 @@ const Profile = () => {
           <GetInTouch />
         </div>
       </div>
+
+      <PortfolioChat />
 
       {/* Background Music */}
       <div className="fixed bottom-4 left-4 flex space-x-2 z-50">
